@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">S</span><span>EduManager</span></div>
+    <nav><a class="active" href="#"><span>⌂</span> Dashboard</a></nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div><p class="eyebrow">STUDENT PORTAL</p><h1>Dashboard</h1></div>
+      <div class="avatar">A</div>
+    </header>
+
+    <section class="stats-grid">
+      <article class="stat-card"><div class="stat-icon blue">👥</div><div><p>Total Students</p><strong id="totalCount">0</strong></div></article>
+      <article class="stat-card"><div class="stat-icon green">✓</div><div><p>Passed</p><strong id="passCount">0</strong></div></article>
+      <article class="stat-card"><div class="stat-icon orange">◉</div><div><p>Eligible</p><strong id="eligibleCount">0</strong></div></article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel form-panel">
+        <div class="panel-title"><div><p class="eyebrow">STUDENT DETAILS</p><h2 id="formTitle">Register Student</h2></div></div>
+        <form id="studentForm">
+          <div class="form-grid">
+            <label>Full Name<input name="name" required placeholder="Enter full name"></label>
+            <label>Roll Number<input name="rollNumber" required placeholder="e.g. 2026001"></label>
+            <label>Email<input name="email" type="email" required placeholder="student@email.com"></label>
+            <label>Phone Number<input name="phone" required placeholder="10-digit phone number"></label>
+            <label class="full">Department<select name="department" required><option value="">Select department</option><option>Computer Science</option><option>Information Technology</option><option>Electronics</option><option>Mechanical</option><option>Civil</option><option>Electrical</option></select></label>
+            <p class="section-label full">Academic Marks <span>(out of 100)</span></p>
+            <label>Subject 1<input name="mark1" type="number" min="0" max="100" required></label>
+            <label>Subject 2<input name="mark2" type="number" min="0" max="100" required></label>
+            <label>Subject 3<input name="mark3" type="number" min="0" max="100" required></label>
+            <label>Subject 4<input name="mark4" type="number" min="0" max="100" required></label>
+            <label>Subject 5<input name="mark5" type="number" min="0" max="100" required></label>
+            <label>Attendance %<input name="attendance" type="number" min="0" max="100" required placeholder="65"></label>
+          </div>
+          <div class="calculated">
+            <div><span>Total Marks</span><strong id="liveTotal">0 / 500</strong></div>
+            <div><span>Average</span><strong id="liveAverage">0%</strong></div>
+          </div>
+          <p id="formMessage" class="message"></p>
+          <div class="form-actions">
+            <button type="submit" id="submitButton" class="primary-btn">Register Student</button>
+            <button type="button" id="cancelEdit" class="secondary-btn" hidden>Cancel</button>
+          </div>
+        </form>
+      </article>
+
+      <article class="panel table-panel">
+        <div class="table-header">
+          <div><p class="eyebrow">DATABASE</p><h2>Students</h2></div>
+          <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search name or roll number"></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Student</th><th>Department</th><th>Marks</th><th>Attendance</th><th>Result</th><th>Actions</th></tr></thead>
+            <tbody id="studentTableBody"></tbody>
+          </table>
+          <div id="emptyState" class="empty-state" hidden>No students found.</div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
