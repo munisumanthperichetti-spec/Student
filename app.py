@@ -1,8 +1,9 @@
 from flask import Flask, jsonify, request, render_template
+import os
 import sqlite3
 
 app = Flask(__name__)
-DATABASE = "students.db"
+DATABASE = os.path.join("/tmp", "students.db") if os.getenv("VERCEL") else "students.db"
 
 
 def get_db():
