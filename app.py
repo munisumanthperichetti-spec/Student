@@ -3,7 +3,9 @@ import os
 import sqlite3
 
 app = Flask(__name__)
-DATABASE = os.path.join("/tmp", "students.db") if os.getenv("VERCEL") else "students.db"
+DATABASE_DIR = "/tmp" if os.getenv("VERCEL") else os.getcwd()
+os.makedirs(DATABASE_DIR, exist_ok=True)
+DATABASE = os.path.join(DATABASE_DIR, "students.db")
 
 
 def get_db():
@@ -53,6 +55,11 @@ def index():
     return render_template("index.html")
 
 
+@app.route("/api/health")
+def health():
+    return jsonify({"status": "ok"})
+
+
 @app.route("/api/students", methods=["GET"])
 def get_students():
     connection = get_db()
@@ -91,6 +98,9 @@ def create_student():
 @app.route("/api/students/<int:student_id>", methods=["PUT"])
 def update_student(student_id):
     values = request.get_json(silent=True) or {}
+    required = ["name", "rollNumber", "email", "phone", "department", "mark1", "mark2", "mark3", "mark4", "mark5", "attendance"]
+    if any(not str(values.get(field, "")).strip() for field in required):
+        return jsonify({"error": "Please fill every field"}), 400
     try:
         total, average, attendance = calculate(values)
         connection = get_db()

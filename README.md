@@ -41,6 +41,15 @@ A beginner-friendly Flask and SQLite website for managing student records.
 
 The database is created automatically as `students.db` when the app starts.
 
+## Deploy to Vercel
+
+The project includes `vercel.json` and `requirements.txt` for Vercel deployment.
+Deploy the project folder from the Vercel dashboard or with the Vercel CLI.
+
+Vercel serverless functions use `/tmp/students.db`. This database is temporary and
+is not persistent across deployments or serverless instances. For permanent student
+storage on Vercel, use a hosted SQLite-compatible service or another managed database.
+
 ## Status rules
 
 - Pass: average mark is 40% or higher
